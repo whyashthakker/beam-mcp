@@ -1,6 +1,6 @@
 {
   "name": "beam-mcp",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "MCP server exposing Beam's local, offline risk-scanning tools to any MCP-compatible host",
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -15,7 +15,9 @@
     "build:watch": "tsc -p tsconfig.json --watch --preserveWatchOutput",
     "dev": "tsx src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepublishOnly": "npm run typecheck && npm run build"
+    "prepublishOnly": "npm run typecheck && npm run build",
+    "dev:http": "tsx src/http.ts",
+    "start:http": "node dist/http.js"
   },
   "publishConfig": {
     "access": "public"
