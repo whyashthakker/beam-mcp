@@ -87,13 +87,15 @@ async function handleMcp(req: IncomingMessage, res: ServerResponse) {
 const server = createServer((req, res) => {
   const path = new URL(req.url ?? "/", "http://x").pathname;
   const host = (req.headers.host ?? "").split(":")[0]!.toLowerCase();
+  // Health first and outside the host guard: platform health checks (Railway sends Host: healthcheck.railway.app)
+  // never use the public domain, and this endpoint reveals nothing.
+  if (path === "/health") return send(res, 200, { ok: true, service: "beam-mcp", version: "0.3.0" });
   // DNS-rebinding guard, same idea as the SDK's host validation.
   if (allowedHosts.length && !allowedHosts.includes(host)) return send(res, 403, { error: "forbidden_host" });
   if (req.method === "OPTIONS") {
     res.writeHead(204, CORS);
     return res.end();
   }
-  if (path === "/health") return send(res, 200, { ok: true, service: "beam-mcp", version: "0.3.0" });
   if (req.method === "GET" && (path === "/.well-known/oauth-protected-resource" || path === "/.well-known/oauth-protected-resource/mcp"))
     return send(res, 200, {
       resource: MCP_RESOURCE_URL,
