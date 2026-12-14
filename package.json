@@ -1,11 +1,11 @@
 {
-  "name": "beam-mcp",
+  "name": "agentbeam-mcp",
   "version": "0.3.0",
-  "description": "MCP server exposing Beam's local, offline risk-scanning tools to any MCP-compatible host",
+  "description": "MCP server exposing AgentBeam's local, offline risk-scanning tools to any MCP-compatible host",
   "license": "AGPL-3.0-only",
   "type": "module",
   "bin": {
-    "beam-mcp": "dist/index.js"
+    "agentbeam-mcp": "dist/index.js"
   },
   "files": [
     "dist"

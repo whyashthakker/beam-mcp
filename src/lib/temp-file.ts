@@ -13,9 +13,9 @@ export const MAX_CONTENT_BYTES = 2_000_000;
  */
 export async function withTempFile<T>(content: string, extension: string, fn: (path: string) => Promise<T>): Promise<T> {
   if (Buffer.byteLength(content, "utf8") > MAX_CONTENT_BYTES) {
-    throw new Error(`Content exceeds ${MAX_CONTENT_BYTES / 1_000_000} MB. Scan a smaller excerpt or use beam_scan_path instead.`);
+    throw new Error(`Content exceeds ${MAX_CONTENT_BYTES / 1_000_000} MB. Scan a smaller excerpt or use agentbeam_scan_path instead.`);
   }
-  const dir = await mkdtemp(join(tmpdir(), "beam-mcp-"));
+  const dir = await mkdtemp(join(tmpdir(), "agentbeam-mcp-"));
   const filePath = join(dir, `input${extension}`);
   try {
     await writeFile(filePath, content, { encoding: "utf8", mode: 0o600 });

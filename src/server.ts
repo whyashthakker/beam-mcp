@@ -7,7 +7,7 @@ import type { ToolModule } from "./tools/types.js";
 const TOOLS: ToolModule[] = [scanContent, scanPath, listRules, listSupportedAgents, collectorStatus];
 
 export function createServer(): McpServer {
-  const server = new McpServer({ name: "beam-mcp", version: "0.1.0" });
+  const server = new McpServer({ name: "agentbeam-mcp", version: "0.1.0" });
 
   for (const tool of TOOLS) {
     server.registerTool(tool.name, tool.config, async (input) => {

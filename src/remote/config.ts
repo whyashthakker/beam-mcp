@@ -1,6 +1,6 @@
 const trim = (value: string) => value.replace(/\/+$/, "");
 
-/** Where the OAuth authorization server and the data API live (the Beam dashboard). */
+/** Where the OAuth authorization server and the data API live (the AgentBeam dashboard). */
 export const DASHBOARD_URL = trim(process.env.BEAM_DASHBOARD_URL || "http://localhost:3001");
 /** Public URL of this server, used in the OAuth discovery documents. */
 export const MCP_SERVER_URL = trim(process.env.MCP_SERVER_URL || `http://localhost:${process.env.PORT || 3000}`);

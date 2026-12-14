@@ -6,13 +6,13 @@ import { REMOTE_TOOLS, annotationsFor, toText } from "./tools.js";
 export function createRemoteServer(token: string, scopes: string[] = []): McpServer {
   const canWrite = scopes.includes("mcp:write");
   const server = new McpServer(
-    { name: "beam", version: "0.3.0" },
+    { name: "agentbeam", version: "0.3.0" },
     {
       instructions:
-        "Beam governs AI coding agents in the person's workspace. Start with beam_briefing for 'what needs attention'. " +
-        "Whenever you mention a risk finding, session, approval or policy, include its url so they can open it in the Beam dashboard. " +
-        "Audit logs are not available through you: if asked, use beam_audit_log and give them the link. " +
-        "For anything without a tool (members, devices, usage, billing...), use beam_dashboard_link. " +
+        "AgentBeam governs AI coding agents in the person's workspace. Start with agentbeam_briefing for 'what needs attention'. " +
+        "Whenever you mention a risk finding, session, approval or policy, include its url so they can open it in the AgentBeam dashboard. " +
+        "Audit logs are not available through you: if asked, use agentbeam_audit_log and give them the link. " +
+        "For anything without a tool (members, devices, usage, billing...), use agentbeam_dashboard_link. " +
         "Never make a change without showing the preview first and getting a clear yes.",
     },
   );
@@ -25,7 +25,7 @@ export function createRemoteServer(token: string, scopes: string[] = []): McpSer
         try {
           return { content: [{ type: "text" as const, text: toText(await tool.run(token, input)) }] };
         } catch (error) {
-          const message = error instanceof DashboardError ? error.message : "Something went wrong reading from Beam.";
+          const message = error instanceof DashboardError ? error.message : "Something went wrong reading from AgentBeam.";
           if (!(error instanceof DashboardError)) console.error(`[${tool.name}]`, error instanceof Error ? error.message : error);
           return { isError: true, content: [{ type: "text" as const, text: message }] };
         }

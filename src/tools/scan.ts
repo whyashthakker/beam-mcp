@@ -24,11 +24,11 @@ function toResult(stdout: string) {
 }
 
 export const scanContent: ToolModule = {
-  name: "beam_scan_content",
+  name: "agentbeam_scan_content",
   config: {
     title: "Scan text for risky agent instructions",
     description:
-      "Run Beam's offline heuristic risk scanner over inline text — an agent skill/instruction file or an MCP " +
+      "Run AgentBeam's offline heuristic risk scanner over inline text — an agent skill/instruction file or an MCP " +
       "server config (JSON). Runs entirely locally: nothing is sent over the network, and the collector does not " +
       "need to be running. Returns a list of findings (severity, title, explanation, matched evidence).",
     inputSchema: z.object({
@@ -45,11 +45,11 @@ export const scanContent: ToolModule = {
 };
 
 export const scanPath: ToolModule = {
-  name: "beam_scan_path",
+  name: "agentbeam_scan_path",
   config: {
     title: "Scan a local file for risky agent instructions",
     description:
-      "Run Beam's offline heuristic risk scanner over a file already on disk — an agent skill/instruction file " +
+      "Run AgentBeam's offline heuristic risk scanner over a file already on disk — an agent skill/instruction file " +
       "or an MCP server config. Read-only: the file is never modified. Runs entirely locally.",
     inputSchema: z.object({
       path: z.string().describe("Absolute or relative path to the file to scan"),

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Remote Beam MCP server (streamable HTTP + OAuth), for Claude on the web, ChatGPT and other hosted clients.
+ * Remote AgentBeam MCP server (streamable HTTP + OAuth), for Claude on the web, ChatGPT and other hosted clients.
  *
- * Auth: the Beam dashboard is the OAuth authorization server. This server only advertises it (RFC 9728),
+ * Auth: the AgentBeam dashboard is the OAuth authorization server. This server only advertises it (RFC 9728),
  * answers unauthenticated calls with 401 + WWW-Authenticate so clients start the flow, and forwards each
  * request's bearer token to the dashboard, which is the one place that validates it and applies the
  * user's role. Tokens are never logged or stored.
@@ -34,7 +34,7 @@ function send(res: ServerResponse, status: number, body: unknown, headers: Recor
 
 const unauthorized = (res: ServerResponse, description: string) =>
   send(res, 401, { error: "invalid_token", error_description: description }, {
-    "WWW-Authenticate": `Bearer realm="beam", resource_metadata="${METADATA_URL}"`,
+    "WWW-Authenticate": `Bearer realm="agentbeam", resource_metadata="${METADATA_URL}"`,
   });
 
 const handler = createMcpHandler((ctx) => createRemoteServer(ctx.authInfo?.token ?? "", ctx.authInfo?.scopes ?? []));
@@ -75,7 +75,7 @@ async function handleMcp(req: IncomingMessage, res: ServerResponse) {
   });
 
   const response = await handler.fetch(request, {
-    authInfo: { token, clientId: "beam-mcp", scopes, expiresAt: Math.floor(Date.now() / 1000) + 300 },
+    authInfo: { token, clientId: "agentbeam-mcp", scopes, expiresAt: Math.floor(Date.now() / 1000) + 300 },
   });
   const out: Record<string, string> = { ...CORS };
   response.headers.forEach((value, key) => (out[key] = value));
@@ -89,7 +89,7 @@ const server = createServer((req, res) => {
   const host = (req.headers.host ?? "").split(":")[0]!.toLowerCase();
   // Health first and outside the host guard: platform health checks (Railway sends Host: healthcheck.railway.app)
   // never use the public domain, and this endpoint reveals nothing.
-  if (path === "/health") return send(res, 200, { ok: true, service: "beam-mcp", version: "0.3.0" });
+  if (path === "/health") return send(res, 200, { ok: true, service: "agentbeam-mcp", version: "0.3.0" });
   // DNS-rebinding guard, same idea as the SDK's host validation.
   if (allowedHosts.length && !allowedHosts.includes(host)) return send(res, 403, { error: "forbidden_host" });
   if (req.method === "OPTIONS") {
@@ -102,7 +102,7 @@ const server = createServer((req, res) => {
       authorization_servers: [DASHBOARD_URL],
       scopes_supported: SCOPES,
       bearer_methods_supported: ["header"],
-      resource_name: "Beam",
+      resource_name: "AgentBeam",
     }, { "Cache-Control": "public, max-age=300" });
   if (path === "/mcp" || path === "/") {
     handleMcp(req, res).catch((error: { status?: number; message?: string }) => {
@@ -116,7 +116,7 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.error(`beam-mcp (remote) listening on ${HOST}:${PORT}`);
+  console.error(`agentbeam-mcp (remote) listening on ${HOST}:${PORT}`);
   console.error(`  MCP endpoint:     ${MCP_RESOURCE_URL}`);
   console.error(`  OAuth issuer:     ${DASHBOARD_URL}`);
 });

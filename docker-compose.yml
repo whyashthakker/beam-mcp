@@ -1,7 +1,7 @@
 services:
-  beam-mcp:
+  agentbeam-mcp:
     build: .
-    image: beam-mcp:latest
+    image: agentbeam-mcp:latest
     restart: unless-stopped
     ports:
       - "${PORT:-3000}:3000"
@@ -12,7 +12,7 @@ services:
       # Public URL of this server (used in the OAuth discovery document) and accepted Host headers.
       MCP_SERVER_URL: ${MCP_SERVER_URL:-https://mcp.agentbeam.com}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-mcp.agentbeam.com,localhost}
-      # The Beam dashboard: OAuth authorization server and data API.
+      # The AgentBeam dashboard: OAuth authorization server and data API.
       BEAM_DASHBOARD_URL: ${BEAM_DASHBOARD_URL:-https://app.agentbeam.com}
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]

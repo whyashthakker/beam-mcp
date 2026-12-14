@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /**
- * Talks to Beam's local collector — the same loopback-only HTTP process `beam start` runs.
+ * Talks to AgentBeam's local collector — the same loopback-only HTTP process `beam start` runs.
  * There is no remote/cloud call here and there is no separate auth layer for *this* MCP
  * server: it reuses the collector's own pairing token exactly the way the `beam` CLI does,
  * and refuses to talk to anything but 127.0.0.1/localhost. See README's Security section.
@@ -33,7 +33,7 @@ async function readToken(): Promise<string> {
 
 export class CollectorUnreachableError extends Error {
   constructor(cause: unknown) {
-    super("Beam collector is not reachable at " + getCollectorUrl().origin + ". Start it with: beam start.");
+    super("AgentBeam collector is not reachable at " + getCollectorUrl().origin + ". Start it with: beam start.");
     this.cause = cause;
   }
 }

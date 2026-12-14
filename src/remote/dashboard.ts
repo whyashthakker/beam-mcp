@@ -21,7 +21,7 @@ async function request(token: string, method: "GET" | "POST", path: string, quer
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/json",
-        "User-Agent": "beam-mcp/0.3.0",
+        "User-Agent": "agentbeam-mcp/0.3.0",
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -29,13 +29,13 @@ async function request(token: string, method: "GET" | "POST", path: string, quer
     });
   } catch (error) {
     const timedOut = (error as Error)?.name === "AbortError";
-    throw new DashboardError(timedOut ? "The Beam dashboard timed out." : "Could not reach the Beam dashboard.", 502);
+    throw new DashboardError(timedOut ? "The AgentBeam dashboard timed out." : "Could not reach the AgentBeam dashboard.", 502);
   } finally {
     clearTimeout(timer);
   }
   const data = (await response.json().catch(() => ({}))) as { error?: string; message?: string };
   if (!response.ok) {
-    if (response.status === 401) throw new DashboardError("Your Beam sign-in expired. Reconnect the app.", 401);
+    if (response.status === 401) throw new DashboardError("Your AgentBeam sign-in expired. Reconnect the app.", 401);
     // The dashboard writes user-facing sentences ("Only Owners and Admins can...", "switched off for this
     // workspace"). Pass them through so Claude can tell the person exactly why.
     const sentence = data.message ?? data.error;
@@ -43,7 +43,7 @@ async function request(token: string, method: "GET" | "POST", path: string, quer
       throw new DashboardError(sentence && sentence.includes(" ") ? sentence : response.status === 404 ? "Not found." : "Your workspace role can't do this.", response.status);
     if (response.status === 400 && sentence) throw new DashboardError(sentence, 400);
     if (response.status === 429) throw new DashboardError("Too many requests. Try again in a minute.", 429);
-    throw new DashboardError(`The Beam dashboard returned ${response.status}.`, 502);
+    throw new DashboardError(`The AgentBeam dashboard returned ${response.status}.`, 502);
   }
   return data;
 }

@@ -1,4 +1,4 @@
-# Remote Beam MCP server (streamable HTTP + OAuth). Build: docker build -t beam-mcp .
+# Remote AgentBeam MCP server (streamable HTTP + OAuth). Build: docker build -t agentbeam-mcp .
 FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
